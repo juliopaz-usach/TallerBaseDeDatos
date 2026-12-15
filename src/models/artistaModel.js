@@ -1,4 +1,4 @@
-// Modelo (Repository) de ARTISTA
+//Modelo (Repository) de ARTISTA
 const db = require('../config/db');
 
 async function listar({ incluirBajas = false } = {}) {
@@ -14,12 +14,10 @@ async function listar({ incluirBajas = false } = {}) {
   );
   return rows;
 }
-
 async function obtener(id) {
   const { rows } = await db.query('SELECT * FROM artista WHERE art_id = $1', [id]);
   return rows[0] || null;
 }
-
 async function crear(d) {
   const { rows } = await db.query(
     `INSERT INTO artista (art_nombre_artistico, art_tipo_acto, art_pais)
@@ -29,7 +27,6 @@ async function crear(d) {
   );
   return rows[0];
 }
-
 async function actualizar(id, d) {
   const { rows } = await db.query(
     `UPDATE artista SET art_nombre_artistico = $2, art_tipo_acto = $3, art_pais = UPPER($4)
@@ -39,7 +36,6 @@ async function actualizar(id, d) {
   );
   return rows[0] || null;
 }
-
 async function darDeBaja(id) {
   const { rows } = await db.query(
     `UPDATE artista SET art_activo = FALSE, art_fecha_baja = NOW()
@@ -48,7 +44,6 @@ async function darDeBaja(id) {
   );
   return rows[0] || null;
 }
-
 async function reactivar(id) {
   const { rows } = await db.query(
     `UPDATE artista SET art_activo = TRUE, art_fecha_baja = NULL
@@ -57,5 +52,4 @@ async function reactivar(id) {
   );
   return rows[0] || null;
 }
-
 module.exports = { listar, obtener, crear, actualizar, darDeBaja, reactivar };
